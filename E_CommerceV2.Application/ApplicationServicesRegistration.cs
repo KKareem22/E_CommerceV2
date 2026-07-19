@@ -12,6 +12,8 @@ namespace E_CommerceV2.Application
             services.AddScoped<IProductSevice, ProductService>();
             services.AddScoped<IBasketService, BasketService>();
             services.AddSingleton<ICacheService, CacheService>();
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
+
             return services;
         }
     }

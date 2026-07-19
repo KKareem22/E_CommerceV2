@@ -2,6 +2,7 @@
 using E_CommerceV2.Application.Common;
 using E_CommerceV2.Application.Contracts;
 using E_CommerceV2.Application.Dtos.Products;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace E_CommerceV2.API.Controllers
@@ -26,6 +27,7 @@ namespace E_CommerceV2.API.Controllers
         #endregion
 
         #region Get Product by Id
+        [Authorize]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]

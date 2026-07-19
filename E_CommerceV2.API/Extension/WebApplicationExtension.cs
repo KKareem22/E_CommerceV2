@@ -8,7 +8,9 @@ namespace E_CommerceV2.API.Extension
         {
             using var scope = app.Services.CreateScope();
             var seed = scope.ServiceProvider.GetKeyedService<IDataSeeder>("Catalog");
+            var IdentitySeed = scope.ServiceProvider.GetKeyedService<IDataSeeder>("Identity");
             await seed.SeedDataAsync();
+            await IdentitySeed.SeedDataAsync();
             return app;
         }
 
